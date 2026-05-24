@@ -445,7 +445,7 @@ function openForm(id=null){
         <div class="form-field"><label>备注/描述</label><textarea id="fNote" rows="2" placeholder="可选备注...">${escapeHtml(item.note||'')}</textarea></div>
         <div class="form-row">
           <div class="form-field"><label>标签</label><select id="fTag">${cfg.tags.map(t=>`<option ${item.tag===t?'selected':''}>${t}</option>`).join('')}</select></div>
-          <div class="form-field"><label>状态</label><select id="fStatus" onchange="toggleFormFields()">${cfg.statuses.map(s=>`<option ${s===s?'selected':''}>${s}</option>`.replace('selected','selected')).replace('selected','selected')}</select></div>
+          <div class="form-field"><label>状态</label><select id="fStatus" onchange="toggleFormFields()">${cfg.statuses.map(st=>`<option ${st===s?'selected':''}>${st}</option>`).join('')}</select></div>
         </div>
       </div>
       <div class="form-section">
@@ -793,8 +793,7 @@ function importData(){
   };
   input.click();
 }
-// Also export JSON
-const origExport=exportData;
+// Combined export: JSON + CSV
 exportData=function(){
   const json=JSON.stringify(items.map(i=>{const{id,avatar,updatedAt,createdAt,...rest}=i;return rest}),null,2);
   const blob=new Blob([json],{type:'application/json'});

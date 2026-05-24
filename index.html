@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#007AFF">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>物品成本管理</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, system-ui, sans-serif; }
+    body { background: #f2f2f7; color: #1c1c1e; -webkit-tap-highlight-color: transparent; }
+    .container { max-width: 600px; margin: 0 auto; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); min-height: 100vh; }
+    .header { padding: 20px 0 16px; border-bottom: 1px solid #c7c7cc; margin-bottom: 20px; }
+    .header h1 { font-size: 28px; font-weight: 700; color: #1c1c1e; }
+    .header .subtitle { font-size: 15px; color: #8e8e93; margin-top: 4px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card h2 { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: #1c1c1e; }
+    .card h3 { font-size: 17px; font-weight: 600; margin: 16px 0 8px; color: #1c1c1e; }
+    .card p { line-height: 1.5; color: #3c3c43; margin-bottom: 12px; }
+    .card ul, .card ol { padding-left: 20px; margin-bottom: 12px; }
+    .card li { margin-bottom: 6px; line-height: 1.4; }
+    .step { display: flex; align-items: flex-start; margin-bottom: 20px; }
+    .step-num { flex-shrink: 0; width: 28px; height: 28px; background: #007AFF; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 12px; margin-top: 2px; }
+    .step-content { flex: 1; }
+    .step-title { font-weight: 600; margin-bottom: 4px; color: #1c1c1e; }
+    .step-desc { color: #3c3c43; font-size: 15px; line-height: 1.4; }
+    .screenshot { width: 100%; border-radius: 8px; border: 1px solid #e5e5ea; margin: 12px 0; }
+    .note { background: #f2f2f7; border-left: 4px solid #007AFF; padding: 12px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+    .note strong { color: #007AFF; }
+    .btn { display: inline-block; background: #007AFF; color: white; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 16px; text-align: center; margin-top: 8px; transition: opacity 0.2s; }
+    .btn:hover, .btn:active { opacity: 0.8; }
+    .footer { text-align: center; padding: 30px 0; color: #8e8e93; font-size: 14px; }
+    .qr-container { text-align: center; margin: 20px 0; }
+    .qr-code { width: 180px; height: 180px; border: 1px solid #e5e5ea; border-radius: 8px; padding: 10px; background: white; }
+    .highlight { background: #fff3cd; padding: 2px 4px; border-radius: 4px; color: #856404; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>物品成本管理</h1>
+      <div class="subtitle">基于 Excel「物品成本管理表」的 PWA 应用</div>
+    </div>
+
+    <div class="card">
+      <h2>📱 安装说明（PWA）</h2>
+      <p>这是一个<strong>渐进式网页应用（PWA）</strong>，可在 iPhone 上直接安装到主屏幕，无需 App Store、无需开发者账号。</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">在 iPhone 上打开此页面</div>
+          <div class="step-desc">用 Safari 浏览器访问此页面（可通过二维码或链接）</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">点击分享按钮</div>
+          <div class="step-desc">在 Safari 底部工具栏找到 <span class="highlight">分享</span> 按钮（方框带↑箭头）</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">选择「添加到主屏幕」</div>
+          <div class="step-desc">在分享菜单中向下滚动，找到并点击 <span class="highlight">添加到主屏幕</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">确认安装</div>
+          <div class="step-desc">点击右上角「添加」，应用图标将出现在主屏幕</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>💡 提示：</strong>安装后打开时是全屏应用（无地址栏），数据存储在浏览器本地，支持离线使用。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔗 快速访问</h2>
+      <p>在 iPhone 上扫描此二维码，或点击下方链接：</p>
+      <div class="qr-container">
+        <div class="qr-code">[二维码占位]</div>
+        <p style="margin-top: 8px; font-size: 14px;">用 iPhone 相机扫描</p>
+      </div>
+      <p>或直接访问：</p>
+      <a href="https://your-deployment-url.com" class="btn" style="display: block; width: 100%;">打开物品成本管理应用</a>
+    </div>
+
+    <div class="card">
+      <h2>📊 功能特性</h2>
+      <p>完全复刻 Excel 版本的所有功能：</p>
+      <ul>
+        <li><strong>物品清单管理</strong> - 添加/编辑/删除物品，支持名称、平台、标签、状态</li>
+        <li><strong>自动成本计算</strong> - 实际成本、使用天数、日均成本、次成本</li>
+        <li><strong>状态着色</strong> - 使用中（蓝）、已卖出（红）、已退役（灰）、订阅中（紫）</li>
+        <li><strong>筛选与搜索</strong> - 按标签、状态筛选，支持名称搜索</li>
+        <li><strong>数据可视化</strong> - 状态分布饼图、标签成本柱状图</li>
+        <li><strong>本地存储</strong> - 数据保存在手机浏览器中，无需网络</li>
+        <li><strong>离线使用</strong> - 安装后可完全离线操作</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ 技术实现</h2>
+      <p>此应用采用现代 Web 技术构建：</p>
+      <ul>
+        <li><strong>PWA 标准</strong> - Service Worker 实现离线缓存</li>
+        <li><strong>响应式设计</strong> - 适配所有 iPhone 屏幕尺寸</li>
+        <li><strong>本地存储</strong> - IndexedDB 存储物品数据</li>
+        <li><strong>原生体验</strong> - 添加到主屏幕后全屏运行，无浏览器 UI</li>
+        <li><strong>自动更新</strong> - 每次访问自动检查新版本</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <p>基于「物品成本管理表_优化版.xlsx」转换 | 无需开发者账号 | 仅供个人使用</p>
+      <p style="font-size: 12px; margin-top: 8px;">© 2026 物品成本管理系统</p>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(() => {
+        console.log('Service Worker 注册成功');
+      });
+    }
+
+    // 检测是否已安装
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      console.log('已以独立应用模式运行');
+    }
+
+    // 显示当前 URL 用于二维码生成
+    const url = window.location.href;
+    console.log('当前应用 URL:', url);
+  </script>
+</body>
+</html>
